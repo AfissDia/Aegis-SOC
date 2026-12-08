@@ -1,0 +1,25 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.log
+
+# Generated certificates
+wazuh_indexer_ssl_certs/
+
+# Runtime data
+data/
+volumes/
+__pycache__/
+node_modules/
+
+# Local upstream repository
+infrastructure/wazuh/upstream/
+
+# IDE
+.vscode/
+.idea/
