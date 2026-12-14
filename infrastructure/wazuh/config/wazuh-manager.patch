@@ -1,0 +1,29 @@
+diff --git a/single-node/config/wazuh_cluster/wazuh_manager.conf b/single-node/config/wazuh_cluster/wazuh_manager.conf
+index c5f16dd..c33362e 100644
+--- a/single-node/config/wazuh_cluster/wazuh_manager.conf
++++ b/single-node/config/wazuh_cluster/wazuh_manager.conf
+@@ -98,4 +98,4 @@
+   <vulnerability-detection>
+-    <enabled>yes</enabled>
+-    <index-status>yes</index-status>
++    <enabled>no</enabled>
++    <index-status>no</index-status>
+     <feed-update-interval>60m</feed-update-interval>
+@@ -311 +311,17 @@
+ </ossec_config>
++<ossec_config>
++
++  <command>
++    <name>aegis-response</name>
++    <executable>aegis-response.py</executable>
++    <timeout_allowed>no</timeout_allowed>
++  </command>
++
++  <active-response>
++    <disabled>no</disabled>
++    <command>aegis-response</command>
++    <location>local</location>
++    <rules_id>110030,110031,110032,110033,110034</rules_id>
++  </active-response>
++
++</ossec_config>
