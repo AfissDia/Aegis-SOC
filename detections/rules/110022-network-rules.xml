@@ -1,0 +1,30 @@
+<group name="aegis,network,">
+
+  <rule id="110022" level="9">
+    <if_sid>86601</if_sid>
+    <field name="alert.signature" type="pcre2">(?i)(port.scan|service.scan|network.scan)</field>
+    <description>AEGIS - Potential network service discovery</description>
+    <mitre>
+      <id>T1046</id>
+    </mitre>
+  </rule>
+
+  <rule id="110023" level="8">
+    <if_sid>35000</if_sid>
+    <regex type="pcre2">(?i)GET\s+http[^\s]+\.(exe|ps1|sh|dll)(\?|\s)</regex>
+    <description>AEGIS - Potential suspicious executable transfer</description>
+    <mitre>
+      <id>T1105</id>
+    </mitre>
+  </rule>
+
+  <rule id="110024" level="8">
+    <if_sid>35000</if_sid>
+    <regex type="pcre2">(?i)POST\s+http[^\s]+/(beacon|callback)(\?|\s|/)</regex>
+    <description>AEGIS - Potential HTTP beacon communication</description>
+    <mitre>
+      <id>T1071.001</id>
+    </mitre>
+  </rule>
+
+</group>

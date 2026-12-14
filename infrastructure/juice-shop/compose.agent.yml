@@ -1,0 +1,47 @@
+services:
+  wazuh-agent:
+    image: wazuh/wazuh-agent:4.14.11
+    container_name: aegis-wazuh-agent
+    hostname: aegis-target-01
+    restart: unless-stopped
+
+    environment:
+      WAZUH_MANAGER_SERVER: wazuh.manager
+
+    networks:
+      - soc-network
+      - target-network
+
+    mem_limit: 512m
+
+    volumes:
+      - agent-etc:/var/ossec/etc
+      - web-logs:/var/log/juice-shop:ro
+      - /var/log/auth.log:/var/log/host-auth.log:ro
+      - /var/log/syslog:/var/log/host-syslog.log:ro
+      - ./monitored-files:/opt/aegis/monitored-files:ro
+      - ../suricata/logs:/var/log/suricata:ro
+      - ../squid/logs:/var/log/squid:ro
+      - ./response-lab:/opt/aegis/response-lab:rw
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  soc-network:
+    external: true
+    name: single-node_default
+
+  target-network:
+    external: true
+    name: aegis-target
+
+volumes:
+  agent-etc:
+
+  web-logs:
+    external: true
+    name: aegis-web-logs

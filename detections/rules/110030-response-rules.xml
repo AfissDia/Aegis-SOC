@@ -1,0 +1,28 @@
+<group name="aegis,active_response_test,">
+
+  <rule id="110030" level="8">
+    <match>AEGIS_AR01_TRIGGER</match>
+    <description>AEGIS - Incident recording trigger</description>
+  </rule>
+
+  <rule id="110031" level="8">
+    <match>AEGIS_AR02_TRIGGER</match>
+    <description>AEGIS - Integrity snapshot trigger</description>
+  </rule>
+
+  <rule id="110032" level="8">
+    <match>AEGIS_AR03_TRIGGER</match>
+    <description>AEGIS - File quarantine trigger</description>
+  </rule>
+
+  <rule id="110033" level="8">
+    <match>AEGIS_AR04_TRIGGER</match>
+    <description>AEGIS - Configuration recovery trigger</description>
+  </rule>
+
+  <rule id="110034" level="8">
+    <match>AEGIS_AR05_TRIGGER</match>
+    <description>AEGIS - Evidence collection trigger</description>
+  </rule>
+
+</group>

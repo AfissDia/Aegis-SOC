@@ -1,0 +1,39 @@
+<group name="aegis,fim,">
+
+  <rule id="110018" level="9">
+    <if_sid>550,554</if_sid>
+    <field name="file" type="pcre2">(/etc/cron|/var/spool/cron|/monitored-files/cron/)</field>
+    <description>AEGIS - Scheduled task configuration changed</description>
+    <mitre>
+      <id>T1053.003</id>
+    </mitre>
+  </rule>
+
+  <rule id="110019" level="8">
+    <if_sid>553</if_sid>
+    <field name="file" type="pcre2">^/opt/aegis/monitored-files/</field>
+    <description>AEGIS - Monitored file deleted</description>
+    <mitre>
+      <id>T1070.004</id>
+    </mitre>
+  </rule>
+
+  <rule id="110020" level="8">
+    <if_sid>550</if_sid>
+    <field name="changed_fields" type="pcre2">permission</field>
+    <description>AEGIS - File permissions modified</description>
+    <mitre>
+      <id>T1222.002</id>
+    </mitre>
+  </rule>
+
+  <rule id="110021" level="10">
+    <if_sid>550,554</if_sid>
+    <field name="file" type="pcre2">/authorized_keys$</field>
+    <description>AEGIS - SSH authorized keys modified</description>
+    <mitre>
+      <id>T1098.004</id>
+    </mitre>
+  </rule>
+
+</group>

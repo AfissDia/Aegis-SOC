@@ -1,0 +1,29 @@
+services:
+  squid:
+    image: ubuntu/squid:latest
+    container_name: aegis-squid
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:3128:3128"
+
+    networks:
+      - target-network
+
+    volumes:
+      - ./squid.conf:/etc/squid/squid.conf:ro
+      - ./logs:/var/log/squid
+
+    mem_limit: 256m
+    cpus: 0.5
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  target-network:
+    external: true
+    name: aegis-target

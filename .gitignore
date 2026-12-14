@@ -23,3 +23,42 @@ infrastructure/wazuh/upstream/
 # IDE
 .vscode/
 .idea/
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+credentials.json
+secrets/
+
+# Upstream repositories
+infrastructure/wazuh/upstream/
+artex/upstream/
+
+# Runtime data
+*.log
+*.jsonl
+access.log.*
+eve.json
+*.pcap
+*.har
+*.qcow2
+*.iso
+pgdata/
+
+# Generated lab data
+infrastructure/suricata/logs/
+infrastructure/squid/logs/
+infrastructure/juice-shop/response-lab/
+
+# Temporary files
+__pycache__/
+*.pyc
+.cache/
+*.tmp
+*.swp

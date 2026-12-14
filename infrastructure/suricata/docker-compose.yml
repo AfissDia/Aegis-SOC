@@ -1,0 +1,33 @@
+services:
+  suricata:
+    image: jasonish/suricata:latest
+    container_name: aegis-suricata
+    restart: unless-stopped
+
+    network_mode: host
+
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - SYS_NICE
+
+    command:
+      - "-i"
+      - "${SURICATA_INTERFACE}"
+      - "-S"
+      - "/rules/local.rules"
+      - "--set"
+      - "vars.address-groups.HOME_NET=[172.19.0.0/16]"
+
+    volumes:
+      - ./logs:/var/log/suricata
+      - ./rules:/rules:ro
+
+    mem_limit: 1g
+    cpus: 1.0
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

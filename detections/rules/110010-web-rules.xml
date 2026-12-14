@@ -1,0 +1,30 @@
+<group name="aegis,web,">
+
+  <rule id="110010" level="10">
+    <if_sid>31100</if_sid>
+    <url type="pcre2">(?i)(union(?:%20|\+| )+select|%27(?:%20|\+| )+or)</url>
+    <description>AEGIS - Potential SQL injection attempt</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+  </rule>
+
+  <rule id="110011" level="9">
+    <if_sid>31100,31108</if_sid>
+    <url type="pcre2">(?i)(\.\./|%2e%2e%2f)</url>
+    <description>AEGIS - Potential directory traversal attempt</description>
+    <mitre>
+      <id>T1083</id>
+    </mitre>
+  </rule>
+
+  <rule id="110012" level="7">
+    <if_sid>31100,31108</if_sid>
+    <url type="pcre2">(?i)/(\.env|\.git/config|phpmyadmin|server-status)(\?|$)</url>
+    <description>AEGIS - Sensitive web resource discovery attempt</description>
+    <mitre>
+      <id>T1595.003</id>
+    </mitre>
+  </rule>
+
+</group>
