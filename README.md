@@ -1,4 +1,4 @@
-# 🛡️ AEGIS SOC — Build a Security Operations Center
+# 🛡️ AEGIS SOC - Build a Security Operations Center
 
 ![Wazuh](https://img.shields.io/badge/Wazuh-4.14.11-blue)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED)
@@ -175,7 +175,7 @@ Sa réimportation sur une autre installation reste à valider.
 
 [Dashboard NDJSON](dashboards/aegis-soc-dashboard.ndjson)
 
-## 🤖 ARTEX — AI-Assisted Security Assessment
+## 🤖 ARTEX - AI-Assisted Security Assessment
 
 ARTEX est déployé dans une machine virtuelle dédiée
 et connecté à OpenRouter pour expérimenter l'utilisation
@@ -313,7 +313,7 @@ académique et à des tests de sécurité autorisés.
 
 **Mouhamadou Afiss DIA**
 
-Mastère Cybersécurité — La Plateforme_
+Mastère Cybersécurité - La Plateforme_
 
 Projet académique réalisé en équipe.
 
@@ -323,4 +323,4 @@ supervision et intégration ARTEX.
 
 ---
 
-**AEGIS SOC — Monitor. Detect. Investigate. Respond.**
+**AEGIS SOC - Monitor. Detect. Investigate. Respond.**
