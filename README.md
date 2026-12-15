@@ -157,6 +157,9 @@ reste à approfondir.
 
 ## 📊 SOC Dashboard
 
+![AEGIS SOC Dashboard](captures/41-aegis-soc-dashboard-overview.png)
+
+
 Création d'un dashboard Wazuh personnalisé :
 
 **AEGIS SOC - Security Operations Center**
