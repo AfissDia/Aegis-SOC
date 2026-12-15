@@ -1,0 +1,39 @@
+<ossec_config>
+
+  <!-- Web application -->
+  <localfile>
+    <log_format>apache</log_format>
+    <location>/var/log/juice-shop/access.log.*</location>
+  </localfile>
+
+  <!-- Linux authentication -->
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/var/log/host-auth.log</location>
+  </localfile>
+
+  <!-- Linux system events -->
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/var/log/host-syslog.log</location>
+  </localfile>
+
+  <!-- Suricata IDS -->
+  <localfile>
+    <log_format>json</log_format>
+    <location>/var/log/suricata/eve.json</location>
+  </localfile>
+
+  <!-- Squid Proxy -->
+  <localfile>
+    <log_format>squid</log_format>
+    <location>/var/log/squid/access.log</location>
+  </localfile>
+
+  <!-- Active Response laboratory -->
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/opt/aegis/response-lab/triggers.log</location>
+  </localfile>
+
+</ossec_config>
