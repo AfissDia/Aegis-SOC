@@ -327,3 +327,7 @@ supervision et intégration ARTEX.
 ---
 
 **AEGIS SOC - Monitor. Detect. Investigate. Respond.**
+
+## 📘 Rapport technique
+
+[Consulter le rapport complet du projet AEGIS SOC](rapport.md)
