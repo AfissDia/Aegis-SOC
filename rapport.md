@@ -1,9 +1,9 @@
-# AEGIS SOC — Rapport technique de réalisation
+# AEGIS SOC - Rapport technique de réalisation
 
-**Projet 9 — Build SOC from scratch**  
-**Mastère Cybersécurité — La Plateforme_**  
-**Mouhamadou Afiss DIA — Analyste SOC N2 | Décembre 2026**  
-Projet académique réalisé en équipe — rapport de contribution technique.
+**Projet 9 - Build SOC from scratch**  
+**Mastère Cybersécurité - La Plateforme_**  
+**Mouhamadou Afiss DIA - Analyste SOC N2 | Décembre 2026**  
+Projet académique réalisé en équipe - rapport de contribution technique.
 
 > **Périmètre du bilan :** infrastructure expérimentée, preuves de collecte, tests de détection et de réponse, dashboard et extension ARTEX. La reconstruction chronométrée sur machine vierge, les indicateurs opérationnels complets et le post-mortem de l’attaque surprise restent à documenter. Les captures sont référencées relativement à la racine du dépôt.
 
@@ -105,11 +105,11 @@ sudo docker compose up -d
 
 ![Génération des certificats TLS](captures/02-G%C3%A9n%C3%A9ration%20_certificats_TLS.png)
 
-*Figure 02 — Préparation des certificats nécessaires au déploiement Wazuh.*
+*Figure 02 - Préparation des certificats nécessaires au déploiement Wazuh.*
 
 ![Interface Wazuh](captures/07-wazuh-dashboard.png)
 
-*Figure 07 — Accès à l’interface de supervision Wazuh.*
+*Figure 07 - Accès à l’interface de supervision Wazuh.*
 
 Les identifiants par défaut sont réservés au laboratoire et doivent être remplacés avant toute autre utilisation. Les certificats privés et les secrets ne doivent pas être publiés.
 
@@ -126,15 +126,15 @@ sudo docker exec single-node-wazuh.manager-1 /var/ossec/bin/agent_control -l
 
 ![Déploiement Juice Shop](captures/10-juice-shop-deployment.png)
 
-*Figure 10 — Mise en place de l’application cible.*
+*Figure 10 - Mise en place de l’application cible.*
 
 ![Interface Juice Shop](captures/11-Interface_web_Juice%20Shop.png)
 
-*Figure 11 — Disponibilité de l’application web.*
+*Figure 11 - Disponibilité de l’application web.*
 
 ![Agent Wazuh](captures/12-wazuh-agent-active.png)
 
-*Figure 12 — Agent enregistré et actif auprès du Manager (ID 001 dans notre environnement).*
+*Figure 12 - Agent enregistré et actif auprès du Manager (ID 001 dans notre environnement).*
 
 Configurations : [Juice Shop](infrastructure/juice-shop/docker-compose.yml), [agent](infrastructure/juice-shop/compose.agent.yml).
 
@@ -180,7 +180,7 @@ Dans Wazuh, rechercher `rule.id: "110001"`. Ce marqueur vérifie la chaîne de c
 
 ![Collecte Web](captures/14-web-log-ingestion.png)
 
-*Figure 14 — Validation de la remontée des événements HTTP dans Wazuh.*
+*Figure 14 - Validation de la remontée des événements HTTP dans Wazuh.*
 
 ### 4.3 Journaux Linux
 
@@ -188,7 +188,7 @@ Les logs d’authentification et système de l’hôte sont montés en lecture s
 
 ![Surveillance Linux](captures/19-linux-security-monitoring.png)
 
-*Figure 19 — Événements de sécurité Linux collectés dans le SIEM.*
+*Figure 19 - Événements de sécurité Linux collectés dans le SIEM.*
 
 Limite : les montages de fichiers de l’hôte doivent être vérifiés après rotation des journaux. Cette collecte ne représente pas l’ensemble des événements internes de Juice Shop.
 
@@ -202,17 +202,17 @@ alert icmp any any -> $HOME_NET any (msg:"AEGIS IDS - ICMP Echo Request"; itype:
 
 ![Suricata](captures/17-suricata-network-detection.png)
 
-*Figure 17 — Détection réseau et remontée des alertes Suricata.*
+*Figure 17 - Détection réseau et remontée des alertes Suricata.*
 
 La signature actuelle ne détecte pas à elle seule un scan Nmap. Le test de la règle Wazuh de découverte réseau est un test synthétique, distinct d’une validation IDS de bout en bout.
 
 ### 4.5 Squid Proxy
 
-Squid journalise le trafic HTTP qui transite effectivement par le proxy. Les ACL du laboratoire restreignent les destinations et ports autorisés. Un accès refusé a généré une alerte native 35005. La communication ARTEX–Juice Shop par tunnel n’est pas supposée transiter par Squid.
+Squid journalise le trafic HTTP qui transite effectivement par le proxy. Les ACL du laboratoire restreignent les destinations et ports autorisés. Un accès refusé a généré une alerte native 35005. La communication ARTEX-Juice Shop par tunnel n’est pas supposée transiter par Squid.
 
 ![Squid](captures/18-squid-proxy-monitoring.png)
 
-*Figure 18 — Remontée des événements proxy, notamment les accès refusés.*
+*Figure 18 - Remontée des événements proxy, notamment les accès refusés.*
 
 ### 4.6 File Integrity Monitoring
 
@@ -224,7 +224,7 @@ Le FIM surveille en temps réel les fichiers du répertoire de laboratoire mont�
 
 ![Détection FIM](captures/16-fim-detection.png)
 
-*Figure 16 — Validation de la surveillance d’intégrité des fichiers.*
+*Figure 16 - Validation de la surveillance d’intégrité des fichiers.*
 
 Le répertoire simule des fichiers sensibles : il ne couvre pas directement tous les fichiers internes de l’application Juice Shop.
 
@@ -236,21 +236,21 @@ Les règles personnalisées héritent de règles natives Wazuh et ajoutent des c
 
 | ID | Technique | Scénario de validation | Niveau de preuve |
 |---|---|---|---|
-| 110010 | T1190 — Exploit Public-Facing Application | Log HTTP avec motif SQLi | Logtest PASS |
-| 110011 | T1083 — File and Directory Discovery | Log HTTP avec traversée de chemin | Logtest PASS |
-| 110012 | T1595.003 — Wordlist Scanning | Log HTTP d’accès à ressource sensible | Logtest PASS |
-| 110013 | T1110 — Brute Force | Six échecs SSH synthétiques, même IP | Logtest PASS historique |
-| 110014 | T1078 — Valid Accounts | Ouverture de session PAM | Logtest PASS historique |
-| 110015 | T1548.003 — Sudo and Sudo Caching | Exécution privilégiée sudo | Logtest et activité réelle observée |
-| 110016 | T1059.004 — Unix Shell | Log sudo avec commande shell | Logtest PASS historique |
-| 110017 | T1136.001 — Local Account | Log de création de compte | Logtest PASS historique |
-| 110018 | T1053.003 — Cron | Modification du fichier cron simulé | FIM réel en laboratoire PASS |
-| 110019 | T1070.004 — File Deletion | Suppression de fichier simulé | FIM réel en laboratoire PASS |
-| 110020 | T1222.002 — Linux and Mac File and Directory Permissions Modification | Changement de permissions | FIM réel en laboratoire PASS |
-| 110021 | T1098.004 — SSH Authorized Keys | Modification du fichier de clés simulé | FIM réel en laboratoire PASS |
-| 110022 | T1046 — Network Service Discovery | Alerte Suricata synthétique de scan | Logtest PASS |
-| 110023 | T1105 — Ingress Tool Transfer | Log Squid de téléchargement | Logtest PASS |
-| 110024 | T1071.001 — Web Protocols | Log Squid de requête beacon/callback | Logtest PASS |
+| 110010 | T1190 - Exploit Public-Facing Application | Log HTTP avec motif SQLi | Logtest PASS |
+| 110011 | T1083 - File and Directory Discovery | Log HTTP avec traversée de chemin | Logtest PASS |
+| 110012 | T1595.003 - Wordlist Scanning | Log HTTP d’accès à ressource sensible | Logtest PASS |
+| 110013 | T1110 - Brute Force | Six échecs SSH synthétiques, même IP | Logtest PASS historique |
+| 110014 | T1078 - Valid Accounts | Ouverture de session PAM | Logtest PASS historique |
+| 110015 | T1548.003 - Sudo and Sudo Caching | Exécution privilégiée sudo | Logtest et activité réelle observée |
+| 110016 | T1059.004 - Unix Shell | Log sudo avec commande shell | Logtest PASS historique |
+| 110017 | T1136.001 - Local Account | Log de création de compte | Logtest PASS historique |
+| 110018 | T1053.003 - Cron | Modification du fichier cron simulé | FIM réel en laboratoire PASS |
+| 110019 | T1070.004 - File Deletion | Suppression de fichier simulé | FIM réel en laboratoire PASS |
+| 110020 | T1222.002 - Linux and Mac File and Directory Permissions Modification | Changement de permissions | FIM réel en laboratoire PASS |
+| 110021 | T1098.004 - SSH Authorized Keys | Modification du fichier de clés simulé | FIM réel en laboratoire PASS |
+| 110022 | T1046 - Network Service Discovery | Alerte Suricata synthétique de scan | Logtest PASS |
+| 110023 | T1105 - Ingress Tool Transfer | Log Squid de téléchargement | Logtest PASS |
+| 110024 | T1071.001 - Web Protocols | Log Squid de requête beacon/callback | Logtest PASS |
 
 Bilan historique : 11 règles testées avec des événements contrôlés et quatre règles FIM validées par des modifications réelles. Le nouveau script de regroupement Linux a été préparé ; sa dernière sortie 5/5 n’a pas été fournie pour ce rapport. Les tests ne prouvent pas la couverture exhaustive de ces techniques en production.
 
@@ -268,11 +268,11 @@ Les scripts utilisent `wazuh-logtest`, qui simule les étapes de pré-décodage,
 
 ![Règles FIM MITRE](captures/22-fim-mitre-detection.png)
 
-*Figure 22 — Validation de règles personnalisées associées à des techniques ATT&CK sur le répertoire FIM.*
+*Figure 22 - Validation de règles personnalisées associées à des techniques ATT&CK sur le répertoire FIM.*
 
 ![Tests réseau](captures/23-network-detection-tests.png)
 
-*Figure 23 — Résultats des tests unitaires des trois règles réseau/proxy.*
+*Figure 23 - Résultats des tests unitaires des trois règles réseau/proxy.*
 
 ### 5.3 Couverture et feuille de route
 
@@ -305,7 +305,7 @@ sudo docker exec aegis-wazuh-agent cat /opt/aegis/response-lab/responses.jsonl
 
 ![Validation Active Response](captures/24-active-response-validation.png)
 
-*Figure 24 — Validation des cinq actions automatisées dans le laboratoire.*
+*Figure 24 - Validation des cinq actions automatisées dans le laboratoire.*
 
 [Script Python](response/scripts/aegis-response.py) · [Configuration XML](response/active-response.xml)
 
@@ -317,7 +317,7 @@ Le dashboard **AEGIS SOC - Security Operations Center** regroupe six visualisati
 
 ![Dashboard final](captures/41-aegis-soc-dashboard-overview.png)
 
-*Figure 41 — Vue de supervision personnalisée sur une période de sept jours.*
+*Figure 41 - Vue de supervision personnalisée sur une période de sept jours.*
 
 | Indicateur | Valeur observée lors de la capture |
 |---|---|
@@ -356,13 +356,13 @@ sudo docker compose -f docker-compose.ghcr.yml ps
 
 ![Déploiement ARTEX](captures/45-artex-docker-deployment.webp)
 
-*Figure 45 — Services ARTEX actifs ; Runner et PostgreSQL affichent un état healthy. Adapter l’extension du fichier si la capture locale a été enregistrée en PNG.*
+*Figure 45 - Services ARTEX actifs ; Runner et PostgreSQL affichent un état healthy. Adapter l’extension du fichier si la capture locale a été enregistrée en PNG.*
 
 Un profil OpenRouter compatible OpenAI a été configuré avec `openrouter/free`. Le profil est actif et Healthy ; son débit est limité à une requête par seconde et cinq requêtes par minute. La communication avec le LLM a été testée avec un message simple.
 
 ![Configuration LLM](captures/46-artex-llm-configuration.webp)
 
-*Figure 46 — Profil LLM et limitation de débit. La clé API doit rester masquée ; adapter le nom du fichier si nécessaire.*
+*Figure 46 - Profil LLM et limitation de débit. La clé API doit rester masquée ; adapter le nom du fichier si nécessaire.*
 
 Les modèles accessibles via le profil gratuit peuvent varier. Les secrets ne sont pas inclus dans le rapport. La limitation de débit ne garantit pas à elle seule une limite de consommation globale.
 
@@ -386,11 +386,11 @@ Les commandes restent actives tant que les tunnels sont ouverts. Les IP de la VM
 
 ![Détection des requêtes issues de la VM](captures/33-artex-soc-web-detection.png)
 
-*Figure 33 — Cinq requêtes contrôlées provenant de la VM sont associées à la règle de collecte 110001.*
+*Figure 33 - Cinq requêtes contrôlées provenant de la VM sont associées à la règle de collecte 110001.*
 
 ![Navigateur partagé](captures/35-artex-juice-shop-browser.png)
 
-*Figure 35 — Accès à l’application de laboratoire depuis le navigateur partagé ARTEX.*
+*Figure 35 - Accès à l’application de laboratoire depuis le navigateur partagé ARTEX.*
 
 ### 8.3 Enregistrement et corrélation HTTP
 
@@ -404,11 +404,11 @@ ARTEX Traffic Recording a enregistré la requête GET et la réponse HTTP 200. W
 
 ![Traffic Recording](captures/36-artex-traffic-recording.png)
 
-*Figure 36 — Enregistrement du trafic HTTP par ARTEX.*
+*Figure 36 - Enregistrement du trafic HTTP par ARTEX.*
 
 ![Corrélation Wazuh](captures/37-artex-wazuh-correlation.png)
 
-*Figure 37 — Alerte Wazuh associée au marqueur `aegis-test-artex-browser`.*
+*Figure 37 - Alerte Wazuh associée au marqueur `aegis-test-artex-browser`.*
 
 Cette expérience valide un chemin de télémétrie Web, pas une exploitation de vulnérabilité ni une détection simultanée par Squid et Suricata.
 
@@ -429,11 +429,11 @@ La mission demandait une analyse textuelle des en-têtes HTTP fournis par l’op
 
 ![Exécution de la mission](captures/39-artex-task-execution-details.png)
 
-*Figure 39 — Orchestration de la mission, production d’une observation et refus de validation de l’objectif pour preuve insuffisante.*
+*Figure 39 - Orchestration de la mission, production d’une observation et refus de validation de l’objectif pour preuve insuffisante.*
 
 ![Finding ARTEX](captures/40-artex-security-finding.png)
 
-*Figure 40 — Observation de sécurité de criticité faible, non vérifiée.*
+*Figure 40 - Observation de sécurité de criticité faible, non vérifiée.*
 
 Le mécanisme `prove_goal` a refusé plusieurs tentatives de clôture pour des raisons de provenance ou d’absence de référence au trafic. Ce comportement est cohérent avec une validation fail-closed sur les preuves exigées. Il ne prouve pas que toutes les actions de l’agent sont correctement encadrées.
 
@@ -525,7 +525,7 @@ flowchart TD
 
 Dans le scénario fintech, l’équipe doit qualifier l’impact métier, documenter la chronologie, préserver les éléments de preuve et informer les fonctions responsables. Une éventuelle notification réglementaire relève du processus de décision de l’organisation, avec le responsable de conformité, le DPO et les autorités compétentes selon le cas. Le présent rapport n’atteste ni une conformité DORA ni une procédure réglementaire complète. Les seuils, délais et circuits de notification applicables doivent être validés séparément sur les textes officiels et le contexte réel.
 
-### 10.4 Post-mortem de l’attaque surprise — à renseigner
+### 10.4 Post-mortem de l’attaque surprise - à renseigner
 
 L’énoncé exige une attaque surprise à J5. Aucun résultat attesté de cet exercice n’est disponible dans les éléments exploités pour ce rapport. Ne pas confondre l’incident de stockage INC-001, les tests synthétiques et l’exercice d’attaque surprise.
 
@@ -592,16 +592,16 @@ Architecture SOC, administration Linux, Docker Compose, SIEM Engineering, collec
 
 ---
 
-**Référence de cadrage :** sujet pédagogique *M1-09 — Build SOC from scratch*, pages 1–9.  
+**Référence de cadrage :** sujet pédagogique *M1-09 - Build SOC from scratch*, pages 1-9.  
 **Références techniques :** configurations, scripts, résultats de tests et captures du laboratoire AEGIS SOC, décembre 2026.  
-**Note sur les preuves :** les descriptions s’appuient sur les résultats communiqués pendant le projet et les noms de captures fournis. Toutes les images du dépôt n’ont pas été inspectées directement pour cette édition. Les références aux captures supplémentaires 42–44 sont traitées séparément selon leur disponibilité réelle.
+**Note sur les preuves :** les descriptions s’appuient sur les résultats communiqués pendant le projet et les noms de captures fournis. Toutes les images du dépôt n’ont pas été inspectées directement pour cette édition. Les références aux captures supplémentaires 42-44 sont traitées séparément selon leur disponibilité réelle.
 
-### Annexe — preuves complémentaires à intégrer si disponibles
+### Annexe - preuves complémentaires à intégrer si disponibles
 
 | Capture | Preuve attendue |
 |---|---|
-| 42 — `42-docker-infrastructure.png` | Sept conteneurs SOC démarrés |
-| 43 — `43-web-detection-tests.png` | Résultat des trois tests Web |
-| 44 — `44-linux-detection-tests.png` | Résultat du script Linux regroupant les cinq tests |
+| 42 - `42-docker-infrastructure.png` | Sept conteneurs SOC démarrés |
+| 43 - `43-web-detection-tests.png` | Résultat des trois tests Web |
+| 44 - `44-linux-detection-tests.png` | Résultat du script Linux regroupant les cinq tests |
 
 Ne les ajouter qu’après vérification de leur présence et de leur résultat. Une capture montrant un FAIL doit être conservée comme preuve d’un test non abouti, et non décrite comme un PASS.
