@@ -354,13 +354,13 @@ sudo docker compose -f docker-compose.ghcr.yml up -d --pull never
 sudo docker compose -f docker-compose.ghcr.yml ps
 ```
 
-![Déploiement ARTEX](captures/45-artex-docker-deployment.webp)
+![Déploiement ARTEX](captures/45-artex-docker-deployment.png)
 
 *Figure 45 - Services ARTEX actifs ; Runner et PostgreSQL affichent un état healthy. Adapter l’extension du fichier si la capture locale a été enregistrée en PNG.*
 
 Un profil OpenRouter compatible OpenAI a été configuré avec `openrouter/free`. Le profil est actif et Healthy ; son débit est limité à une requête par seconde et cinq requêtes par minute. La communication avec le LLM a été testée avec un message simple.
 
-![Configuration LLM](captures/46-artex-llm-configuration.webp)
+![Configuration LLM](captures/46-artex-llm-configuration.png)
 
 *Figure 46 - Profil LLM et limitation de débit. La clé API doit rester masquée ; adapter le nom du fichier si nécessaire.*
 
